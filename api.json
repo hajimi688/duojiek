@@ -89,7 +89,14 @@
     
 
 
-    
+     {
+      "key": "瓜子影视",
+      "name": "瓜子｜影视（已修复）",
+     "jar": "./lib/jimi12032120.jar",
+      "type": 3,
+      "api": "csp_Gz360"
+    },
+
     {
       "key": "热播影视",
       "name": "热播｜影視",
@@ -132,16 +139,7 @@
       "jar": "https://raw.giteeusercontent.com/li-shengkai/qh/raw/master/46da6-aa33493f-1c1d-4f35-9990-0be4bdbf0c64.png",
       "ext": "https://www.douy32mf.top|1234567887654321"
     },
-    {
-      "key": "咕噜咕噜4K_修复版_可搜索_带直播",
-      "name": "咕噜｜蓝光",
-      "type": 3,
-      "api": "./py/咕噜咕噜.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-      {
+        {
             "key": "4Kav影视",
             "name": "四开｜蓝光",
             "type": 3,
@@ -211,26 +209,7 @@
             "api": "csp_Jpys",
             "ext": "https://m.610pkea.com,https://y2s52n7.com,https://m.hkybqufgh.com,https://m.sizhengxt.com,https://m.9zhoukj.com,https://m.sizhengxt.com,https://m.jiabaide.cn"
         },
-      {
-      "name": "呱子｜影拭",
-      "key": "Guazi",
-      "type": 3,
-      "api": "csp_GuaziAmns",            
-      "jar": "./js/aw.png",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "ext": "Guazi"
-    },  
-    
-    
-            {
-            "key": "瓜子影视",
-            "name": "呱子｜备用",
-            "type": 3,
-            "api": "csp_Gz360"
-        },
-    {
+        {
       "name": "小柚｜秒播",
       "key": "AppV7Xyz",
       "type": 3,
