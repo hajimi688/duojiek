@@ -381,7 +381,6 @@ class Spider(_BaseSpider):
         self.token = ''
         self.token_id = ''
         self.play_ref = ''
-        self.play_key = ''
         self.inited = False
         self._relogin = False
         self._profile_idx = 0
@@ -427,12 +426,6 @@ class Spider(_BaseSpider):
                     arr = [x.strip().rstrip('/') for x in sites.split(',') if x.strip()]
                     if arr:
                         self.domains = arr
-                pk = ext.get('playKey') or ext.get('play_key') or ''
-                if pk:
-                    self.play_key = str(pk)
-                pr = ext.get('playRef') or ext.get('play_ref') or ''
-                if pr:
-                    self.play_ref = str(pr)
             except Exception as e:
                 self.debug.append('ext:' + str(e))
         self.host = self.domains[0]
@@ -448,12 +441,8 @@ class Spider(_BaseSpider):
             else:
                 self._sign()
             r = self._query('/App/UserInfo/getUserInfo', {})
-            if isinstance(r, dict):
-                if r.get('playRef'):
-                    self.play_ref = str(r.get('playRef'))
-                # App 会把 playKey 拼到 index.m3u8 末尾，缺失时 CDN 会拒绝请求
-                if r.get('playKey'):
-                    self.play_key = str(r.get('playKey'))
+            if isinstance(r, dict) and r.get('playRef'):
+                self.play_ref = r.get('playRef')
             self.inited = True
         except Exception as e:
             self.debug.append('init:' + str(e))
@@ -1080,21 +1069,15 @@ class Spider(_BaseSpider):
         obj = self._query('/App/Resource/VurlDetail/showOne', params)
         url = str(obj.get('url', '') or obj.get('play_url', '') or '')
         if url:
-            # 对齐 App 的 Lrg/i0.a()：把 playKey 拼到 index.m3u8 末尾
-            if self.play_key and url.endswith('index.m3u8') and self.play_key not in url:
-                sep = '&' if '?' in url else '?'
-                url = url + sep + self.play_key
             self._url_cache[param] = url
         return url
 
-    def _fetch_head(self, url, timeout=5, limit=8192):
+    def _fetch_head(self, url, timeout=5, limit=65536):
         key = ('raw', url)
         if key in self._probe_cache:
             return self._probe_cache[key]
-        # 对齐 App 行为：小写 referer = playRef
         hdrs = {
             'User-Agent': 'Lavf/57.83.100',
-            'referer': self.play_ref or self.host,
             'Referer': self.play_ref or self.host,
             'Accept': '*/*',
         }
@@ -1105,9 +1088,9 @@ class Spider(_BaseSpider):
                 res = resp.read(limit)
         except Exception:
             try:
-                req = urllib.request.Request(url, headers=dict(hdrs, Range='bytes=0-8191'))
+                req = urllib.request.Request(url, headers=dict(hdrs, Range='bytes=0-1023'))
                 with urllib.request.urlopen(req, timeout=timeout) as resp:
-                    res = resp.read(8192)
+                    res = resp.read(4096)
             except Exception:
                 res = None
         self._probe_cache[key] = res
@@ -1185,7 +1168,6 @@ class Spider(_BaseSpider):
 
         header = {
             'User-Agent': 'Lavf/57.83.100',
-            'referer': self.play_ref or self.host,
             'Referer': self.play_ref or self.host,
         }
         best = self._best_from(cands)
@@ -1216,41 +1198,12 @@ class Spider(_BaseSpider):
                     break
 
         if best:
-            url = self._finalize_url(best[1])
-            return {'parse': 0, 'jx': 0, 'playUrl': '', 'url': url, 'header': header}
+            return {'parse': 0, 'playUrl': '', 'url': best[1], 'header': header}
         # 校验全部失败时仍返回首选直链，交由播放器尝试
         try:
             url = self._resolve(cands[0][1])
             if url:
-                url = self._finalize_url(url)
-                return {'parse': 0, 'jx': 0, 'playUrl': '', 'url': url, 'header': header}
+                return {'parse': 0, 'playUrl': '', 'url': url, 'header': header}
         except Exception:
             pass
-        return {'parse': 0, 'jx': 0, 'playUrl': '', 'url': '', 'header': header}
-
-    def _finalize_url(self, url):
-        """对齐 App 的 Lrg/i0.b()：外层清单可能内含真正的 index.m3u8 子地址。"""
-        if not url or '.m3u8' not in url:
-            return url
-        try:
-            data = self._fetch_head(url, timeout=6, limit=8192)
-        except Exception:
-            return url
-        if not data:
-            return url
-        text = data.decode('utf-8', 'ignore')
-        if not text.lstrip('\ufeff \r\n\t').startswith('#EXTM3U'):
-            return url
-        # 若清单里引用了绝对子地址，优先取分辨率最高者
-        subs = [m for m in re.findall(r'https?://[^\s"\']+\.m3u8[^\s"\']*', text)]
-        if subs:
-            return subs[-1]
-        # 相对路径子地址：基于当前清单目录拼接
-        rels = [m for m in re.findall(r'^[^#\s][^\s"\']+\.m3u8[^\s"\']*', text, re.M)]
-        if rels:
-            base = url.rsplit('/', 1)[0] + '/'
-            cand = rels[-1]
-            if not cand.startswith('http'):
-                cand = urllib.parse.urljoin(base, cand)
-            return cand
-        return url
+        return {'parse': 0, 'playUrl': '', 'url': '', 'header': header}
