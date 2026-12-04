@@ -154,17 +154,7 @@
             "filterable": 1
         },
 
-         {
-            "key": "瓜子",
-            "name": "瓜子影视｜蓝光备用",
-            "type": 3,
-            "api": "./py/py_瓜子.py",
-            "searchable": 1,
-            "changeable": 1,
-            "quickSearch": 1,
-            "filterable": 1
-        },
-
+    
       {
       "key": "南瓜JS",
       "name": "南瓜｜秒播",
