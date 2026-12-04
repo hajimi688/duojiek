@@ -1,5 +1,5 @@
 {
-  "spider": "./hajimi1113.jar",
+  "spider": "./jimi12033.jar",
   "logo": "",
   "warningText": "免费仅限测试用，请勿演示贩卖购买！提示:\n📢接口软件永远免费\n📢长期维护切勿贩卖请勿单独使用",
   "notice": "【免费仅限测试用，请勿演示贩卖购买！提示:\n📢接口软件永远免费\n📢长期维护切勿贩卖请勿单独使用】",
@@ -137,6 +137,17 @@
             "name": "瓜子影视｜蓝光已修复",
             "type": 3,
             "api": "./py/瓜子影视.py",
+            "searchable": 1,
+            "changeable": 1,
+            "quickSearch": 1,
+            "filterable": 1
+        },
+
+         {
+            "key": "瓜子",
+            "name": "瓜子影视｜蓝光备用",
+            "type": 3,
+            "api": "./py/py_瓜子.py",
             "searchable": 1,
             "changeable": 1,
             "quickSearch": 1,
@@ -648,19 +659,7 @@
     
         
 
-            {
-            "key": "cat_剧迷网",
-            "name": "剧迷｜视频",
-            "type": 3,
-            "api": "./js/高清剧迷.js",
-            "style": {
-                "type": "rect",
-                "ratio": 1
-            },
-            "changeable": 1
-        },
-        
-
+            
        
 
     
