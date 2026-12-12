@@ -113,18 +113,21 @@
     "filters":"./js/jianpian.json",        
    "sites":"https://api.ztcgi.com"}      
    },
+
 {
       "key": "咕噜",
       "name": "咕噜｜蓝光",
       "type": 3,
       "api": "https://raw.giteeusercontent.com/li-shengkai/toolbox/raw/master/gl2.py"
     },
+
 {
       "key": "4kav",
       "name": "4kav｜蓝光",
       "type": 3,
       "api": "https://pan.szfx.top/down.php/1fa2308fcccbbd9d125344104d9ca158.py"
     },
+
      {
       "key": "布布",
       "name": "布布｜蓝光",
@@ -136,6 +139,7 @@
       },
       "changeable": 1
     },
+
 {
       "key": "cat_荐片app",
       "name": "荐片｜蓝光",
