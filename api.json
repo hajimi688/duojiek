@@ -155,39 +155,6 @@
       "jar": "https://raw.giteeusercontent.com/li-shengkai/qh/raw/master/46da6-aa33493f-1c1d-4f35-9990-0be4bdbf0c64.png",
       "ext": "https://www.douy32mf.top|1234567887654321"
     },
-     {
-      "name": "瓜子｜秒播",
-      "key": "Guazi",
-      "type": 3,
-      "jar": "./lib/88d66077-6094-417f-9ed5-0d838d489389.png",
-      "api": "csp_GuaziAmns",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "ext": "Guazi"
-    },
-    {
-      "name": "金牌｜秒播",
-      "key": "JinPai",
-      "type": 3,
-      "jar": "./lib/88d66077-6094-417f-9ed5-0d838d489389.png",
-      "api": "csp_JinPaiAmns",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1
-    },
-    {
-      "name": "冬天秒播",
-      "key": "NewGrV2",
-      "type": 3,
-      "jar": "./lib/88d66077-6094-417f-9ed5-0d838d489389.png",
-      "api": "csp_NewGrV2Amns",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "ext": "NewGrV2"
-    },
-
       {
             "key": "4Kav影视",
             "name": "四开｜蓝光",
