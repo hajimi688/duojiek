@@ -114,6 +114,16 @@
       "changeable": 1,
       "ext": "Guazi"
     },
+
+ {
+      "key": "备用瓜子",
+      "name": "瓜子｜备用",
+      "type": 3,
+      "api": "./py/瓜子影视_2611020.py"
+    },
+
+
+
       {
       "name": "冬天｜秒播",
       "key": "NewGrV2",
@@ -125,6 +135,7 @@
       "changeable": 1,
       "ext": "NewGrV2"
     },
+
 
 
     {"key":"csp_Jianpian",        
